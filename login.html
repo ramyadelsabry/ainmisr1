@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ainmisr | تسجيل الدخول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body class="auth-body">
+
+<div class="auth-bg">
+  <div class="auth-grid-bg"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+</div>
+
+<div class="auth-container">
+  <div class="auth-brand">
+    <a href="index.html" class="back-home"><i class="fas fa-arrow-right"></i> العودة للرئيسية</a>
+    <div class="auth-logo">
+      <svg viewBox="0 0 100 100" width="80" height="80">
+        <defs>
+          <linearGradient id="authGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f4d03f"/>
+            <stop offset="100%" stop-color="#a67c00"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="50" cy="50" rx="45" ry="25" fill="none" stroke="url(#authGold)" stroke-width="3"/>
+        <circle cx="50" cy="50" r="18" fill="url(#authGold)"/>
+        <circle cx="50" cy="50" r="8" fill="#0a0a0a"/>
+      </svg>
+      <h1>Ainmisr</h1>
+      <p>مرحباً بعودتك</p>
+    </div>
+    <div class="auth-features">
+      <h3>لماذا تسجّل في Ainmisr؟</h3>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> تلخيصات يومية مخصصة لك بالـ AI</li>
+        <li><i class="fas fa-check-circle"></i> حفظ المقالات المفضلة والاستماع لها لاحقاً</li>
+        <li><i class="fas fa-check-circle"></i> إشعارات فورية للأخبار التي تهمك</li>
+        <li><i class="fas fa-check-circle"></i> التعليق والمشاركة والمناقشة</li>
+        <li><i class="fas fa-check-circle"></i> تحليلات متقدمة للبورصة والاقتصاد</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="auth-form-box">
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">تسجيل الدخول</button>
+      <button class="auth-tab" data-tab="register">إنشاء حساب</button>
+    </div>
+
+    <!-- Login Form -->
+    <form class="auth-form active" id="loginForm" onsubmit="handleLogin(event)">
+      <h2>أهلاً بك مجدداً 👋</h2>
+      <p class="auth-subtitle">ادخل بياناتك للوصول لحسابك</p>
+
+      <div class="form-group">
+        <label><i class="far fa-envelope"></i> البريد الإلكتروني</label>
+        <input type="email" placeholder="example@ainmisr.com" required>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> كلمة المرور</label>
+        <div class="password-wrap">
+          <input type="password" id="loginPassword" placeholder="••••••••" required>
+          <button type="button" onclick="togglePassword('loginPassword', this)"><i class="far fa-eye"></i></button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label class="checkbox-wrap">
+          <input type="checkbox"> تذكرني
+        </label>
+        <a href="#" class="forgot-link">نسيت كلمة المرور؟</a>
+      </div>
+
+      <button type="submit" class="auth-submit">تسجيل الدخول <i class="fas fa-arrow-left"></i></button>
+
+      <div class="divider"><span>أو سجل الدخول بـ</span></div>
+
+      <div class="social-auth">
+        <button type="button" class="social-btn google"><i class="fab fa-google"></i> Google</button>
+        <button type="button" class="social-btn facebook"><i class="fab fa-facebook-f"></i> Facebook</button>
+        <button type="button" class="social-btn apple"><i class="fab fa-apple"></i> Apple</button>
+      </div>
+
+      <p class="auth-switch">ليس لديك حساب؟ <a href="#" onclick="switchTab('register')">سجل الآن مجاناً</a></p>
+    </form>
+
+    <!-- Register Form -->
+    <form class="auth-form" id="registerForm" onsubmit="handleRegister(event)">
+      <h2>انضم إلى Ainmisr 🚀</h2>
+      <p class="auth-subtitle">أنشئ حسابك المجاني في ثوانٍ</p>
+
+      <div class="form-group">
+        <label><i class="far fa-user"></i> الاسم الكامل</label>
+        <input type="text" placeholder="محمد أحمد" required>
+      </div>
+
+      <div class="form-group">
+        <label><i class="far fa-envelope"></i> البريد الإلكتروني</label>
+        <input type="email" placeholder="example@ainmisr.com" required>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> كلمة المرور</label>
+        <div class="password-wrap">
+          <input type="password" id="regPassword" placeholder="••••••••" required oninput="checkPasswordStrength(this)">
+          <button type="button" onclick="togglePassword('regPassword', this)"><i class="far fa-eye"></i></button>
+        </div>
+        <div class="password-strength">
+          <div class="strength-bar" id="strengthBar"></div>
+          <span id="strengthLabel">قوة كلمة المرور</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-wrap">
+          <input type="checkbox" required> أوافق على <a href="#">شروط الاستخدام</a> و <a href="#">سياسة الخصوصية</a>
+        </label>
+      </div>
+
+      <button type="submit" class="auth-submit">إنشاء الحساب <i class="fas fa-user-plus"></i></button>
+
+      <p class="auth-switch">لديك حساب بالفعل؟ <a href="#" onclick="switchTab('login')">سجل الدخول</a></p>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.auth-tab').forEach(tab => {
+    tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+  });
+
+  function switchTab(name) {
+    document.querySelectorAll('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+    document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+    document.getElementById(name + 'Form').classList.add('active');
+  }
+
+  function togglePassword(id, btn) {
+    const input = document.getElementById(id);
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.querySelector('i').className = 'far fa-eye-slash';
+    } else {
+      input.type = 'password';
+      btn.querySelector('i').className = 'far fa-eye';
+    }
+  }
+
+  function checkPasswordStrength(input) {
+    const val = input.value;
+    let strength = 0;
+    if (val.length >= 8) strength++;
+    if (/[A-Z]/.test(val)) strength++;
+    if (/[0-9]/.test(val)) strength++;
+    if (/[^A-Za-z0-9]/.test(val)) strength++;
+
+    const bar = document.getElementById('strengthBar');
+    const label = document.getElementById('strengthLabel');
+    const levels = [
+      { w: '10%', c: '#dc2626', t: 'ضعيفة جداً' },
+      { w: '30%', c: '#f59e0b', t: 'ضعيفة' },
+      { w: '60%', c: '#eab308', t: 'متوسطة' },
+      { w: '85%', c: '#22c55e', t: 'قوية' },
+      { w: '100%', c: '#16a34a', t: 'قوية جداً' }
+    ];
+    const lv = levels[strength];
+    bar.style.width = lv.w;
+    bar.style.background = lv.c;
+    label.textContent = lv.t;
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    alert('✔ تم تسجيل الدخول بنجاح! (هذه نسخة عرض توضيحي)');
+    window.location.href = 'index.html';
+  }
+
+  function handleRegister(e) {
+    e.preventDefault();
+    alert('🎉 تم إنشاء حسابك بنجاح! مرحباً بك في Ainmisr');
+    window.location.href = 'index.html';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ainmisr | صفحة الخبر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="article.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<div id="header-placeholder"></div>
+
+<main class="article-page">
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb">
+    <div class="container">
+      <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+      <i class="fas fa-chevron-left"></i>
+      <a href="category.html?cat=economy" id="breadcrumbCategory">اقتصاد</a>
+      <i class="fas fa-chevron-left"></i>
+      <span id="breadcrumbTitle">تفاصيل الخبر</span>
+    </div>
+  </nav>
+
+  <article class="article-full">
+    <div class="container">
+      <header class="article-header">
+        <div class="article-tags">
+          <span class="article-category gold" id="articleCategory">اقتصاد</span>
+          <span class="article-ai-tag"><i class="fas fa-robot"></i> ملخص AI متاح</span>
+          <span class="article-reliability"><i class="fas fa-shield-halved"></i> موثوقية: 96%</span>
+        </div>
+        <h1 id="articleTitle">البورصة المصرية تحطم أرقامها القياسية: EGX30 يتجاوز 32 ألف نقطة</h1>
+        <p class="article-subtitle" id="articleSubtitle">
+          رؤوس أموال المستثمرين ترتفع 85 مليار جنيه في جلسة واحدة مع تدفقات أجنبية قياسية، والخبراء يتوقعون استمرار الزخم خلال الأسابيع القادمة
+        </p>
+        <div class="article-meta-bar">
+          <div class="author-info">
+            <div class="author-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <div class="author-details">
+              <strong id="articleAuthor">هبة الشيخ</strong>
+              <span id="articleDate">الجمعة، 17 أبريل 2026 - 09:45 ص</span>
+            </div>
+          </div>
+          <div class="article-stats">
+            <span><i class="far fa-clock"></i> 5 دقائق قراءة</span>
+            <span><i class="far fa-eye"></i> 45,892</span>
+            <span><i class="far fa-comment"></i> 234</span>
+            <span class="sentiment positive"><i class="fas fa-face-smile"></i> إيجابي</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- صندوق الذكاء الاصطناعي -->
+      <div class="ai-summary-box">
+        <div class="ai-box-header">
+          <div class="ai-box-title">
+            <i class="fas fa-robot"></i>
+            <div>
+              <strong>ملخص بالذكاء الاصطناعي</strong>
+              <small>تم إنشاؤه في ثوانٍ بواسطة Claude AI</small>
+            </div>
+          </div>
+          <div class="ai-box-actions">
+            <button onclick="readAloudText(document.querySelector('.ai-summary-text').innerText)" title="استمع">
+              <i class="fas fa-volume-high"></i>
+            </button>
+            <button onclick="toggleLanguage()" title="ترجمة">
+              <i class="fas fa-language"></i>
+            </button>
+            <button onclick="copySummary()" title="نسخ">
+              <i class="fas fa-copy"></i>
+            </button>
+          </div>
+        </div>
+        <div class="ai-summary-text">
+          أغلقت البورصة المصرية جلسة اليوم على ارتفاع تاريخي، حيث تجاوز مؤشر EGX30 حاجز 32 ألف نقطة للمرة الأولى، مسجلاً نمواً بنسبة 2.85%. الارتفاع جاء مدعوماً بتدفقات استثمارية أجنبية قياسية وقفزة في أسهم قطاعات البنوك والعقارات والاتصالات.
+        </div>
+        <ul class="key-bullets">
+          <li><strong>85 مليار جنيه</strong> ارتفاع في رؤوس أموال المستثمرين</li>
+          <li><strong>السويدي إليكتريك</strong> يتصدر الرابحين بـ 4.5%</li>
+          <li><strong>3 مليارات جنيه</strong> حجم التعاملات الأجنبية</li>
+          <li>توقعات باستمرار الزخم خلال الأسابيع القادمة</li>
+        </ul>
+      </div>
+
+      <!-- صورة المقال -->
+      <div class="article-hero-img">
+        <div class="img-placeholder" style="background: linear-gradient(135deg, #d4af37 0%, #a67c00 50%, #3d2f00 100%);">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <div class="img-caption">تحليل حركة البورصة المصرية خلال جلسة اليوم - صورة توضيحية</div>
+      </div>
+
+      <!-- أدوات المقال -->
+      <div class="article-tools">
+        <div class="tool-group">
+          <button onclick="changeFontSize(-1)"><i class="fas fa-minus"></i></button>
+          <span>A</span>
+          <button onclick="changeFontSize(1)"><i class="fas fa-plus"></i></button>
+        </div>
+        <div class="tool-group">
+          <button onclick="toggleBookmark(this)" title="حفظ"><i class="far fa-bookmark"></i></button>
+          <button onclick="printArticle()" title="طباعة"><i class="fas fa-print"></i></button>
+          <button onclick="shareArticle()" title="مشاركة"><i class="fas fa-share-alt"></i></button>
+        </div>
+        <div class="tool-group">
+          <button onclick="readFullArticle()" class="listen-btn" id="listenBtn">
+            <i class="fas fa-volume-high"></i> <span>استمع للمقال</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- محتوى المقال -->
+      <div class="article-body" id="articleBody">
+        <p class="lead">شهدت البورصة المصرية اليوم الجمعة واحدة من أقوى جلساتها التاريخية، حيث أغلق المؤشر الرئيسي EGX30 عند مستوى قياسي جديد تجاوز 32 ألف نقطة، في نمو غير مسبوق منذ إنشاء البورصة.</p>
+
+        <h2><i class="fas fa-bullseye"></i> تفاصيل الجلسة</h2>
+        <p>ارتفع مؤشر EGX30 بنسبة 2.85% ليصل إلى 32,458.75 نقطة، محققاً أعلى مستوى في تاريخه. كما شهد المؤشر الثانوي EGX70 ارتفاعاً بنسبة 1.42%، بينما صعد EGX100 بنسبة 0.95%. الحجم الإجمالي للتداولات تجاوز 3 مليارات جنيه، وهو أعلى حجم تداول منذ بداية العام.</p>
+
+        <blockquote>
+          <i class="fas fa-quote-right"></i>
+          <p>«ما نشهده اليوم ليس مجرد ارتفاع عابر، بل انعكاس حقيقي لثقة المستثمرين المحليين والأجانب في الاقتصاد المصري. مصر تقدم نموذجاً ناجحاً للإصلاح الاقتصادي»</p>
+          <cite>— د. محمد فريد، رئيس البورصة المصرية</cite>
+        </blockquote>
+
+        <h2><i class="fas fa-trophy"></i> أبرز الرابحين والخاسرين</h2>
+        <p>تصدر سهم <strong>السويدي إليكتريك</strong> قائمة الأسهم الرابحة بنسبة 4.5%، تلاه سهم <strong>هيرميس القابضة</strong> بنسبة 3.2%، ثم <strong>كليوباترا للاستثمار الطبي</strong> بنسبة 2.9%. وعلى الجانب الآخر، جاء سهم <strong>الشرقية للدخان</strong> ضمن الأسهم الخاسرة بنسبة محدودة بلغت 0.5%.</p>
+
+        <div class="stats-cards">
+          <div class="stat-card">
+            <div class="stat-num">+2.85%</div>
+            <div class="stat-label">EGX30</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">85</div>
+            <div class="stat-label">مليار جنيه ارتفاع القيمة السوقية</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">3.1</div>
+            <div class="stat-label">مليار جنيه حجم التداول</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">720</div>
+            <div class="stat-label">مليون جنيه صافي شراء أجنبي</div>
+          </div>
+        </div>
+
+        <h2><i class="fas fa-compass"></i> المحركات الرئيسية للارتفاع</h2>
+        <p>يُرجع محللون ماليون هذا الارتفاع التاريخي إلى عدة عوامل متزامنة:</p>
+        <ul class="styled-list">
+          <li><strong>التدفقات الأجنبية القياسية:</strong> ضخ المستثمرون الأجانب ما يقارب 720 مليون جنيه كصافي مشتريات في جلسة واحدة.</li>
+          <li><strong>نتائج الأعمال القوية:</strong> إعلان عدد من الشركات القيادية عن نتائج أعمال فاقت التوقعات للربع الأول.</li>
+          <li><strong>الاستقرار النقدي:</strong> استقرار سعر الصرف خلال الأسابيع الماضية عزز ثقة المستثمرين الأجانب.</li>
+          <li><strong>الإصلاحات الهيكلية:</strong> تقدم ملحوظ في برنامج الطروحات الحكومية.</li>
+        </ul>
+
+        <h2><i class="fas fa-telescope"></i> التوقعات المستقبلية</h2>
+        <p>يتوقع خبراء الأسواق أن يستمر الزخم الإيجابي خلال الأسابيع القادمة، مدعوماً بعوامل عدة منها: استمرار التدفقات الأجنبية، وإعلان نتائج أعمال قوية للربع الثاني، واستكمال برنامج الإصلاح الاقتصادي.</p>
+        <p>وأشار المحلل المالي <strong>أحمد معطي</strong> إلى أن المؤشر قد يصل إلى مستوى 35 ألف نقطة خلال الربع الحالي إذا استمرت العوامل الداعمة، محذراً في الوقت نفسه من أهمية تنويع المحافظ الاستثمارية وعدم الانجراف وراء الأسهم المبالغ في تقييمها.</p>
+
+        <div class="article-tags-cloud">
+          <strong>الكلمات الدلالية:</strong>
+          <a href="search.html?q=البورصة">#البورصة</a>
+          <a href="search.html?q=EGX30">#EGX30</a>
+          <a href="search.html?q=الاقتصاد_المصري">#الاقتصاد_المصري</a>
+          <a href="search.html?q=استثمار">#استثمار</a>
+          <a href="search.html?q=أسهم">#أسهم</a>
+        </div>
+      </div>
+
+      <!-- أزرار المشاركة -->
+      <div class="share-section">
+        <h3><i class="fas fa-share-nodes"></i> شارك المقال</h3>
+        <div class="share-buttons">
+          <a href="#" class="share-btn facebook"><i class="fab fa-facebook-f"></i> فيسبوك</a>
+          <a href="#" class="share-btn twitter"><i class="fab fa-twitter"></i> تويتر</a>
+          <a href="#" class="share-btn whatsapp"><i class="fab fa-whatsapp"></i> واتساب</a>
+          <a href="#" class="share-btn telegram"><i class="fab fa-telegram-plane"></i> تليجرام</a>
+          <a href="#" class="share-btn linkedin"><i class="fab fa-linkedin-in"></i> لينكد إن</a>
+          <a href="#" onclick="copyLink()" class="share-btn copy"><i class="fas fa-link"></i> نسخ الرابط</a>
+        </div>
+      </div>
+
+      <!-- كاتب المقال -->
+      <div class="author-card">
+        <div class="author-big-avatar"><i class="fas fa-user"></i></div>
+        <div class="author-card-content">
+          <h4>هبة الشيخ</h4>
+          <span class="author-role">محررة اقتصادية · Ainmisr</span>
+          <p>كاتبة صحفية متخصصة في الشأن الاقتصادي والأسواق المالية، لها أكثر من 500 تحقيق وتقرير اقتصادي منشور في كبرى الصحف العربية.</p>
+          <div class="author-stats">
+            <span><i class="fas fa-newspaper"></i> 524 مقالاً</span>
+            <span><i class="fas fa-users"></i> 120K متابع</span>
+            <a href="#" class="follow-author-btn"><i class="fas fa-plus"></i> متابعة</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- التعليقات -->
+      <section class="comments-section">
+        <h3><i class="far fa-comment-alt"></i> التعليقات (234)</h3>
+        <div class="comment-form">
+          <textarea placeholder="اكتب تعليقك هنا... سيتم تحليله بالذكاء الاصطناعي للتأكد من احترامه للقواعد"></textarea>
+          <div class="comment-actions">
+            <div class="ai-notice"><i class="fas fa-shield-halved"></i> تعليقك محمي بفلتر AI</div>
+            <button class="send-comment-btn">نشر التعليق <i class="fas fa-paper-plane"></i></button>
+          </div>
+        </div>
+        <div class="comments-list">
+          <div class="comment">
+            <div class="comment-avatar"><i class="fas fa-user"></i></div>
+            <div class="comment-body">
+              <div class="comment-header">
+                <strong>أحمد محمود</strong>
+                <span class="comment-time">منذ ساعة</span>
+                <span class="verified"><i class="fas fa-check-circle"></i> موثق</span>
+              </div>
+              <p>تحليل ممتاز ومعلومات قيمة، شكراً للكاتبة على هذا التقرير الشامل.</p>
+              <div class="comment-footer">
+                <button><i class="far fa-heart"></i> 45</button>
+                <button><i class="far fa-comment"></i> رد</button>
+              </div>
+            </div>
+          </div>
+          <div class="comment">
+            <div class="comment-avatar"><i class="fas fa-user"></i></div>
+            <div class="comment-body">
+              <div class="comment-header">
+                <strong>سارة علي</strong>
+                <span class="comment-time">منذ ساعتين</span>
+              </div>
+              <p>أخيراً ارتفاعات حقيقية! نأمل أن يستمر الزخم ونحقق أهداف 35 ألف نقطة.</p>
+              <div class="comment-footer">
+                <button><i class="far fa-heart"></i> 28</button>
+                <button><i class="far fa-comment"></i> رد</button>
+              </div>
+            </div>
+          </div>
+          <div class="comment">
+            <div class="comment-avatar"><i class="fas fa-user"></i></div>
+            <div class="comment-body">
+              <div class="comment-header">
+                <strong>محمد الخبير</strong>
+                <span class="comment-time">منذ 3 ساعات</span>
+                <span class="top-commentor"><i class="fas fa-crown"></i> أفضل معلق</span>
+              </div>
+              <p>من الجيد أن الإصلاحات الاقتصادية بدأت تؤتي ثمارها. أتفق مع التحليل لكن يجب الحذر من التشبع.</p>
+              <div class="comment-footer">
+                <button><i class="fas fa-heart" style="color:#e63946"></i> 89</button>
+                <button><i class="far fa-comment"></i> رد</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="load-more-btn">عرض المزيد من التعليقات <i class="fas fa-chevron-down"></i></button>
+      </section>
+    </div>
+
+    <!-- الشريط الجانبي -->
+    <aside class="article-sidebar">
+      <div class="sidebar-widget trending-widget">
+        <h3><i class="fas fa-fire"></i> الأكثر قراءة</h3>
+        <ol class="trending-list">
+          <li><a href="article.html">البورصة تحطم أرقامها القياسية</a></li>
+          <li><a href="article.html">الذهب يتجاوز 5000 جنيه للجرام</a></li>
+          <li><a href="article.html">افتتاح أكبر محطة طاقة شمسية في إفريقيا</a></li>
+          <li><a href="article.html">مصر تتصدر مؤشر الابتكار العربي</a></li>
+          <li><a href="article.html">اكتشاف أثري جديد بالأقصر</a></li>
+        </ol>
+      </div>
+
+      <div class="sidebar-widget ai-widget">
+        <h3><i class="fas fa-robot"></i> اسأل Ainmisr AI</h3>
+        <p>لديك سؤال عن هذا الخبر؟</p>
+        <input type="text" placeholder="ما تأثير ذلك على المستثمر البسيط؟">
+        <button><i class="fas fa-paper-plane"></i> اسأل الآن</button>
+      </div>
+
+      <div class="sidebar-widget">
+        <h3><i class="fas fa-chart-line"></i> البورصة الآن</h3>
+        <div class="mini-stock-list">
+          <div class="mini-stock"><span>EGX30</span><span class="up">32,458 <i class="fas fa-caret-up"></i></span></div>
+          <div class="mini-stock"><span>EGX70</span><span class="up">4,521 <i class="fas fa-caret-up"></i></span></div>
+          <div class="mini-stock"><span>الدولار</span><span class="up">49.25</span></div>
+          <div class="mini-stock"><span>الذهب 21</span><span class="up">4,850</span></div>
+        </div>
+      </div>
+
+      <div class="sidebar-widget newsletter-widget">
+        <h3><i class="far fa-envelope"></i> اشترك بالنشرة</h3>
+        <p>أهم الأخبار ملخصة بالذكاء الاصطناعي يومياً في بريدك</p>
+        <input type="email" placeholder="بريدك الإلكتروني">
+        <button>اشترك مجاناً</button>
+      </div>
+    </aside>
+  </article>
+
+  <!-- مقالات ذات صلة -->
+  <section class="related-articles">
+    <div class="container">
+      <h2 class="section-title-only"><i class="fas fa-link"></i> مقالات قد تهمك</h2>
+      <div class="articles-grid" id="relatedGrid"></div>
+    </div>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="article.js"></script>
+</body>
+</html>

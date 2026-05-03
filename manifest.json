@@ -1,0 +1,35 @@
+{
+  "name": "Ainmisr - الموقع الإخباري",
+  "short_name": "Ainmisr",
+  "description": "أول موقع إخباري عربي يعتمد على الذكاء الاصطناعي",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0a",
+  "theme_color": "#d4af37",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["news", "arabic", "egypt"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "أخبار",
+      "url": "./category.html?cat=news"
+    },
+    {
+      "name": "اقتصاد",
+      "url": "./category.html?cat=economy"
+    },
+    {
+      "name": "البحث الذكي",
+      "url": "./search.html"
+    }
+  ]
+}

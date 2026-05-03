@@ -1,0 +1,16 @@
+{
+  "name": "ainmisr",
+  "version": "1.0.0",
+  "description": "Ainmisr - AI-Powered Arabic News Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --experimental-sqlite server.js",
+    "dev": "node --experimental-sqlite --watch server.js"
+  },
+  "keywords": ["news", "ai", "arabic", "egypt"],
+  "author": "Ainmisr Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

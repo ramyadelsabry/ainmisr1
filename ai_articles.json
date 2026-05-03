@@ -1,0 +1,667 @@
+// ============================================
+// لوحة تحكم Ainmisr
+// ============================================
+'use strict';
+
+const API = '/api';
+let token = (typeof localStorage !== 'undefined') ? localStorage.getItem('admin_token') : null;
+let currentUser = null;
+let cache = {};
+
+// ====== المساعدات ======
+async function api(method, path, body = null) {
+  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+  if (token) opts.headers['Authorization'] = `Bearer ${token}`;
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(API + path, opts);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'حدث خطأ');
+  return data;
+}
+
+function toast(msg, type = 'success') {
+  const t = document.createElement('div');
+  t.className = 'toast' + (type === 'error' ? ' error' : '');
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+function $(id) { return document.getElementById(id); }
+function escape(s) { return String(s || '').replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'})[c]); }
+
+// ====== تسجيل الدخول ======
+async function doLogin() {
+  const email = $('loginEmail').value;
+  const password = $('loginPassword').value;
+  const errEl = $('loginError');
+  errEl.style.display = 'none';
+  try {
+    const res = await api('POST', '/auth/login', { email, password });
+    if (res.user.role !== 'admin') throw new Error('لست أدمن - استخدم حساب admin@ainmisr.com');
+    token = res.token;
+    currentUser = res.user;
+    localStorage.setItem('admin_token', token);
+    showApp();
+  } catch (e) {
+    errEl.textContent = e.message;
+    errEl.style.display = 'block';
+  }
+}
+
+function doLogout() {
+  localStorage.removeItem('admin_token');
+  token = null;
+  location.reload();
+}
+
+async function checkAuth() {
+  if (!token) return false;
+  try {
+    const res = await api('GET', '/auth/me');
+    if (res.user.role !== 'admin') return false;
+    currentUser = res.user;
+    return true;
+  } catch { return false; }
+}
+
+function showApp() {
+  $('loginScreen').style.display = 'none';
+  $('app').classList.add('show');
+  $('userName').textContent = currentUser.name;
+  $('userAvatar').textContent = currentUser.name[0];
+  loadDashboard();
+}
+
+// ====== التنقل ======
+document.querySelectorAll('.nav-item[data-page]').forEach(item => {
+  item.onclick = () => navigateTo(item.dataset.page);
+});
+
+const PAGE_TITLES = {
+  dashboard: 'لوحة المعلومات', articles: 'إدارة المقالات', categories: 'الأقسام',
+  comments: 'التعليقات', users: 'المستخدمون', stocks: 'البورصة',
+  newsletter: 'النشرة البريدية', contacts: 'الرسائل الواردة', settings: 'الإعدادات'
+};
+
+function navigateTo(page) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelector(`.nav-item[data-page="${page}"]`)?.classList.add('active');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  $(page).classList.add('active');
+  $('pageTitle').textContent = PAGE_TITLES[page];
+  loaders[page]?.();
+}
+
+// ====== لوحة المعلومات ======
+async function loadDashboard() {
+  try {
+    const stats = await api('GET', '/admin/stats');
+    cache.stats = stats;
+
+    // تحديث الـ badges
+    $('articlesBadge').textContent = stats.counts.articles;
+    $('commentsBadge').textContent = stats.counts.comments;
+    $('contactsBadge').textContent = stats.counts.contacts;
+
+    $('dashboard').innerHTML = `
+      <div class="stats-grid">
+        <div class="stat-card gold"><div class="icon"><i class="fas fa-newspaper"></i></div><div class="value">${stats.counts.articles}</div><div class="label">مقال</div></div>
+        <div class="stat-card blue"><div class="icon"><i class="fas fa-eye"></i></div><div class="value">${stats.stats.total_views.toLocaleString('ar-EG')}</div><div class="label">مشاهدة</div></div>
+        <div class="stat-card green"><div class="icon"><i class="fas fa-heart"></i></div><div class="value">${stats.stats.total_likes.toLocaleString('ar-EG')}</div><div class="label">إعجاب</div></div>
+        <div class="stat-card purple"><div class="icon"><i class="fas fa-users"></i></div><div class="value">${stats.counts.users}</div><div class="label">مستخدم</div></div>
+        <div class="stat-card red"><div class="icon"><i class="fas fa-comments"></i></div><div class="value">${stats.counts.comments}</div><div class="label">تعليق</div></div>
+        <div class="stat-card gold"><div class="icon"><i class="fas fa-envelope"></i></div><div class="value">${stats.counts.newsletter}</div><div class="label">مشترك في النشرة</div></div>
+        <div class="stat-card blue"><div class="icon"><i class="fas fa-message"></i></div><div class="value">${stats.counts.contacts}</div><div class="label">رسالة جديدة</div></div>
+        <div class="stat-card purple"><div class="icon"><i class="fas fa-robot"></i></div><div class="value">${stats.stats.ai_requests}</div><div class="label">طلب AI</div></div>
+      </div>
+
+      <div class="table-card">
+        <h3><span><i class="fas fa-trophy" style="color:var(--gold)"></i> الأكثر قراءة</span></h3>
+        <table>
+          <thead><tr><th>#</th><th>العنوان</th><th>القسم</th><th>المشاهدات</th><th>الإعجابات</th></tr></thead>
+          <tbody>${stats.top_articles.slice(0,10).map((a,i) => `
+            <tr>
+              <td>${i+1}</td>
+              <td>${escape(a.title.substring(0,80))}</td>
+              <td><span class="badge gold">${escape(a.category_id)}</span></td>
+              <td>${(a.views||0).toLocaleString('ar-EG')}</td>
+              <td>${(a.likes||0).toLocaleString('ar-EG')}</td>
+            </tr>`).join('')}</tbody>
+        </table>
+      </div>
+
+      <div class="table-card">
+        <h3><span><i class="fas fa-history" style="color:var(--gold)"></i> أحدث التعليقات</span></h3>
+        <table>
+          <thead><tr><th>المعلق</th><th>التعليق</th><th>الحالة</th></tr></thead>
+          <tbody>${stats.recent.comments.map(c => `
+            <tr>
+              <td>${escape(c.author_name)}</td>
+              <td>${escape(c.content.substring(0,80))}</td>
+              <td>${c.verified?'<span class="badge success">موثق</span>':'<span class="badge warning">عادي</span>'}</td>
+            </tr>`).join('')}</tbody>
+        </table>
+      </div>
+    `;
+  } catch (e) {
+    toast('فشل تحميل البيانات: ' + e.message, 'error');
+  }
+}
+
+// ====== المقالات ======
+async function loadArticles() {
+  try {
+    const [arts, cats] = await Promise.all([
+      api('GET', '/admin/articles'),
+      api('GET', '/admin/categories')
+    ]);
+    cache.categories = cats.data;
+    $('articles').innerHTML = `
+      <div class="table-card">
+        <h3>
+          <span><i class="fas fa-newspaper" style="color:var(--gold)"></i> المقالات (${arts.data.length})</span>
+          <button class="btn btn-primary" onclick="showArticleForm()"><i class="fas fa-plus"></i> مقال جديد</button>
+        </h3>
+        <div class="search-bar">
+          <input type="text" placeholder="ابحث في المقالات..." oninput="filterTable(this,'articlesTable')">
+        </div>
+        <table id="articlesTable">
+          <thead><tr><th>#</th><th>العنوان</th><th>القسم</th><th>الكاتب</th><th>المشاهدات</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+          <tbody>${arts.data.map(a => `
+            <tr>
+              <td>${a.id}</td>
+              <td>${escape((a.title||'').substring(0,60))}</td>
+              <td><span class="badge gold">${escape(a.category_id)}</span></td>
+              <td>${escape(a.author||'-')}</td>
+              <td>${(a.views||0).toLocaleString('ar-EG')}</td>
+              <td>${a.featured?'<span class="badge gold">⭐ مميز</span>':'<span class="badge info">عادي</span>'}</td>
+              <td>
+                <button class="btn btn-sm" onclick="editArticle(${a.id})"><i class="fas fa-edit"></i></button>
+                <button class="btn btn-sm btn-danger" onclick="deleteArticle(${a.id})"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>`).join('')}</tbody>
+        </table>
+      </div>
+    `;
+  } catch (e) { toast('خطأ: ' + e.message, 'error'); }
+}
+
+function showArticleForm(article = null) {
+  const cats = cache.categories || [];
+  showModal(`
+    <h3>${article?'تعديل':'إضافة'} مقال</h3>
+    <div class="form-group">
+      <label>العنوان</label>
+      <input id="f_title" value="${escape(article?.title||'')}">
+    </div>
+    <div class="form-group">
+      <label>المقدمة</label>
+      <textarea id="f_excerpt">${escape(article?.excerpt||'')}</textarea>
+    </div>
+    <div class="form-group">
+      <label>المحتوى الكامل</label>
+      <textarea id="f_content" style="min-height:120px">${escape(article?.content||'')}</textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>القسم</label>
+        <select id="f_category">${cats.map(c=>`<option value="${c.id}" ${article?.category_id===c.id?'selected':''}>${c.title}</option>`).join('')}</select>
+      </div>
+      <div class="form-group">
+        <label>الكاتب</label>
+        <input id="f_author" value="${escape(article?.author||'')}">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>الوسم</label>
+        <input id="f_tag" value="${escape(article?.tag||'')}">
+      </div>
+      <div class="form-group">
+        <label>الأيقونة (FA)</label>
+        <input id="f_icon" value="${escape(article?.icon||'fa-newspaper')}">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>المشاعر</label>
+        <select id="f_sentiment">
+          <option value="positive" ${article?.sentiment==='positive'?'selected':''}>إيجابي</option>
+          <option value="neutral" ${article?.sentiment==='neutral'?'selected':''}>محايد</option>
+          <option value="negative" ${article?.sentiment==='negative'?'selected':''}>سلبي</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>مميز؟</label>
+        <select id="f_featured">
+          <option value="0" ${!article?.featured?'selected':''}>لا</option>
+          <option value="1" ${article?.featured?'selected':''}>نعم ⭐</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>التدرج (CSS)</label>
+      <input id="f_bg" value="${escape(article?.bg||'linear-gradient(135deg, #d4af37, #a67c00)')}">
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">إلغاء</button>
+      <button class="btn btn-primary" onclick="saveArticle(${article?article.id:'null'})">
+        <i class="fas fa-save"></i> حفظ
+      </button>
+    </div>
+  `);
+}
+
+async function saveArticle(id) {
+  const data = {
+    title: $('f_title').value, excerpt: $('f_excerpt').value, content: $('f_content').value,
+    category_id: $('f_category').value, author: $('f_author').value, tag: $('f_tag').value,
+    icon: $('f_icon').value, sentiment: $('f_sentiment').value,
+    featured: $('f_featured').value === '1', bg: $('f_bg').value
+  };
+  try {
+    if (id) await api('PUT', `/admin/articles/${id}`, data);
+    else await api('POST', '/admin/articles', data);
+    toast(id?'تم التحديث':'تم الإنشاء');
+    closeModal();
+    loadArticles();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function editArticle(id) {
+  const res = await api('GET', `/admin/articles/${id}`);
+  showArticleForm(res.data);
+}
+
+async function deleteArticle(id) {
+  if (!confirm('متأكد من الحذف؟')) return;
+  try {
+    await api('DELETE', `/admin/articles/${id}`);
+    toast('تم الحذف');
+    loadArticles();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+// ====== الأقسام ======
+async function loadCategories() {
+  const res = await api('GET', '/admin/categories');
+  $('categories').innerHTML = `
+    <div class="table-card">
+      <h3>
+        <span><i class="fas fa-folder" style="color:var(--gold)"></i> الأقسام (${res.data.length})</span>
+        <button class="btn btn-primary" onclick="showCategoryForm()"><i class="fas fa-plus"></i> قسم جديد</button>
+      </h3>
+      <table>
+        <thead><tr><th>المعرف</th><th>الاسم</th><th>الوصف</th><th>الأيقونة</th><th>اللون</th><th>الترتيب</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+        <tbody>${res.data.map(c => `
+          <tr>
+            <td><code>${escape(c.id)}</code></td>
+            <td><strong>${escape(c.title)}</strong></td>
+            <td>${escape(c.subtitle||'-')}</td>
+            <td><i class="fas ${escape(c.icon)}" style="color:${escape(c.color)};font-size:18px"></i></td>
+            <td><span style="display:inline-block;width:20px;height:20px;background:${escape(c.color)};border-radius:50%;vertical-align:middle"></span> ${escape(c.color)}</td>
+            <td>${c.sort_order||0}</td>
+            <td>${c.active?'<span class="badge success">نشط</span>':'<span class="badge danger">معطل</span>'}</td>
+            <td>
+              <button class="btn btn-sm" onclick='showCategoryForm(${JSON.stringify(c).replace(/'/g,"&#39;")})'><i class="fas fa-edit"></i></button>
+              <button class="btn btn-sm btn-danger" onclick="deleteCategory('${c.id}')"><i class="fas fa-trash"></i></button>
+            </td>
+          </tr>`).join('')}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+function showCategoryForm(cat = null) {
+  showModal(`
+    <h3>${cat?'تعديل':'إضافة'} قسم</h3>
+    <div class="form-row">
+      <div class="form-group"><label>المعرف (مثل: news)</label><input id="f_id" value="${escape(cat?.id||'')}" ${cat?'readonly':''}></div>
+      <div class="form-group"><label>الاسم</label><input id="f_title" value="${escape(cat?.title||'')}"></div>
+    </div>
+    <div class="form-group"><label>الوصف</label><input id="f_subtitle" value="${escape(cat?.subtitle||'')}"></div>
+    <div class="form-row">
+      <div class="form-group"><label>الأيقونة</label><input id="f_icon" value="${escape(cat?.icon||'fa-tag')}"></div>
+      <div class="form-group"><label>اللون</label><input id="f_color" type="color" value="${escape(cat?.color||'#d4af37')}"></div>
+    </div>
+    <div class="form-group"><label>الترتيب</label><input id="f_order" type="number" value="${cat?.sort_order||0}"></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">إلغاء</button>
+      <button class="btn btn-primary" onclick="saveCategory(${cat?`'${cat.id}'`:'null'})">حفظ</button>
+    </div>
+  `);
+}
+
+async function saveCategory(id) {
+  const data = {
+    id: $('f_id').value, title: $('f_title').value, subtitle: $('f_subtitle').value,
+    icon: $('f_icon').value, color: $('f_color').value, sort_order: parseInt($('f_order').value) || 0
+  };
+  try {
+    if (id) { delete data.id; await api('PUT', `/admin/categories/${id}`, data); }
+    else await api('POST', '/admin/categories', data);
+    toast('تم الحفظ'); closeModal(); loadCategories();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function deleteCategory(id) {
+  if (!confirm('متأكد؟')) return;
+  try { await api('DELETE', `/admin/categories/${id}`); toast('تم'); loadCategories(); }
+  catch (e) { toast(e.message, 'error'); }
+}
+
+// ====== التعليقات ======
+async function loadComments() {
+  const res = await api('GET', '/admin/comments');
+  $('comments').innerHTML = `
+    <div class="table-card">
+      <h3><span><i class="fas fa-comments" style="color:var(--gold)"></i> التعليقات (${res.data.length})</span></h3>
+      <table>
+        <thead><tr><th>#</th><th>المعلق</th><th>التعليق</th><th>المقال</th><th>الإعجابات</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+        <tbody>${res.data.map(c => `
+          <tr>
+            <td>${c.id}</td>
+            <td>${escape(c.author_name)}</td>
+            <td>${escape((c.content||'').substring(0,80))}</td>
+            <td>#${c.article_id}</td>
+            <td>${c.likes||0}</td>
+            <td>${c.verified?'<span class="badge success">موثق</span>':'<span class="badge info">عادي</span>'}</td>
+            <td>
+              <button class="btn btn-sm btn-success" onclick="verifyComment(${c.id},${c.verified?0:1})"><i class="fas fa-check"></i></button>
+              <button class="btn btn-sm btn-danger" onclick="deleteComment(${c.id})"><i class="fas fa-trash"></i></button>
+            </td>
+          </tr>`).join('')}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+async function verifyComment(id, verified) {
+  await api('PUT', `/admin/comments/${id}`, { verified });
+  toast('تم التحديث'); loadComments();
+}
+
+async function deleteComment(id) {
+  if (!confirm('حذف؟')) return;
+  await api('DELETE', `/admin/comments/${id}`);
+  toast('تم الحذف'); loadComments();
+}
+
+// ====== المستخدمون ======
+async function loadUsers() {
+  const res = await api('GET', '/admin/users');
+  $('users').innerHTML = `
+    <div class="table-card">
+      <h3><span><i class="fas fa-users" style="color:var(--gold)"></i> المستخدمون (${res.data.length})</span></h3>
+      <table>
+        <thead><tr><th>#</th><th>الاسم</th><th>البريد</th><th>الدور</th><th>الحالة</th><th>التسجيل</th><th>إجراءات</th></tr></thead>
+        <tbody>${res.data.map(u => `
+          <tr>
+            <td>${u.id}</td>
+            <td>${escape(u.name)}</td>
+            <td>${escape(u.email)}</td>
+            <td><span class="badge ${u.role==='admin'?'gold':'info'}">${escape(u.role)}</span></td>
+            <td>${u.active?'<span class="badge success">نشط</span>':'<span class="badge danger">معطل</span>'}</td>
+            <td>${(u.created_at||'').split('T')[0]}</td>
+            <td>
+              <button class="btn btn-sm" onclick="toggleUserRole(${u.id},'${u.role==='admin'?'user':'admin'}')"><i class="fas fa-user-cog"></i></button>
+              <button class="btn btn-sm btn-danger" onclick="deleteUser(${u.id})" ${u.role==='admin'?'disabled':''}><i class="fas fa-trash"></i></button>
+            </td>
+          </tr>`).join('')}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+async function toggleUserRole(id, role) {
+  if (!confirm(`تغيير الدور إلى ${role}؟`)) return;
+  await api('PUT', `/admin/users/${id}`, { role });
+  toast('تم'); loadUsers();
+}
+
+async function deleteUser(id) {
+  if (!confirm('حذف المستخدم؟')) return;
+  try { await api('DELETE', `/admin/users/${id}`); toast('تم الحذف'); loadUsers(); }
+  catch (e) { toast(e.message, 'error'); }
+}
+
+// ====== البورصة ======
+async function loadStocks() {
+  const res = await api('GET', '/admin/stocks');
+  $('stocks').innerHTML = `
+    <div class="table-card">
+      <h3>
+        <span><i class="fas fa-chart-line" style="color:var(--gold)"></i> البورصة (${res.data.length})</span>
+        <button class="btn btn-primary" onclick="showStockForm()"><i class="fas fa-plus"></i> سهم جديد</button>
+      </h3>
+      <table>
+        <thead><tr><th>#</th><th>الرمز</th><th>الاسم</th><th>السعر</th><th>التغير %</th><th>العملة</th><th>مؤشر؟</th><th>إجراءات</th></tr></thead>
+        <tbody>${res.data.map(s => `
+          <tr>
+            <td>${s.id}</td>
+            <td><strong style="color:var(--gold)">${escape(s.symbol)}</strong></td>
+            <td>${escape(s.name||'-')}</td>
+            <td>${s.price.toLocaleString('ar-EG')}</td>
+            <td><span class="badge ${s.change_pct>=0?'success':'danger'}">${s.change_pct>0?'+':''}${s.change_pct}%</span></td>
+            <td>${escape(s.currency)}</td>
+            <td>${s.is_index?'<span class="badge gold">مؤشر</span>':'-'}</td>
+            <td>
+              <button class="btn btn-sm" onclick='showStockForm(${JSON.stringify(s).replace(/'/g,"&#39;")})'><i class="fas fa-edit"></i></button>
+              <button class="btn btn-sm btn-danger" onclick="deleteStock(${s.id})"><i class="fas fa-trash"></i></button>
+            </td>
+          </tr>`).join('')}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+function showStockForm(s = null) {
+  showModal(`
+    <h3>${s?'تعديل':'إضافة'} سهم</h3>
+    <div class="form-row">
+      <div class="form-group"><label>الرمز</label><input id="f_symbol" value="${escape(s?.symbol||'')}" ${s?'readonly':''}></div>
+      <div class="form-group"><label>الاسم</label><input id="f_name" value="${escape(s?.name||'')}"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>السعر</label><input id="f_price" type="number" step="0.01" value="${s?.price||''}"></div>
+      <div class="form-group"><label>التغير %</label><input id="f_change" type="number" step="0.01" value="${s?.change_pct||0}"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>العملة</label><input id="f_currency" value="${escape(s?.currency||'ج.م')}"></div>
+      <div class="form-group"><label>مؤشر؟</label><select id="f_index"><option value="0" ${!s?.is_index?'selected':''}>لا</option><option value="1" ${s?.is_index?'selected':''}>نعم</option></select></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">إلغاء</button>
+      <button class="btn btn-primary" onclick="saveStock(${s?s.id:'null'})">حفظ</button>
+    </div>
+  `);
+}
+
+async function saveStock(id) {
+  const data = {
+    symbol: $('f_symbol').value, name: $('f_name').value,
+    price: parseFloat($('f_price').value), change_pct: parseFloat($('f_change').value),
+    currency: $('f_currency').value, is_index: $('f_index').value === '1'
+  };
+  try {
+    if (id) await api('PUT', `/admin/stocks/${id}`, data);
+    else await api('POST', '/admin/stocks', data);
+    toast('تم'); closeModal(); loadStocks();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function deleteStock(id) {
+  if (!confirm('حذف؟')) return;
+  await api('DELETE', `/admin/stocks/${id}`);
+  toast('تم'); loadStocks();
+}
+
+// ====== النشرة البريدية ======
+async function loadNewsletter() {
+  const res = await api('GET', '/admin/newsletter');
+  $('newsletter').innerHTML = `
+    <div class="table-card">
+      <h3><span><i class="fas fa-envelope" style="color:var(--gold)"></i> المشتركون (${res.data.length})</span></h3>
+      <table>
+        <thead><tr><th>#</th><th>البريد</th><th>الحالة</th><th>تاريخ الاشتراك</th><th>إجراءات</th></tr></thead>
+        <tbody>${res.data.map(n => `
+          <tr>
+            <td>${n.id}</td>
+            <td>${escape(n.email)}</td>
+            <td>${n.active?'<span class="badge success">نشط</span>':'<span class="badge danger">معطل</span>'}</td>
+            <td>${(n.subscribed_at||'').split('T')[0]}</td>
+            <td><button class="btn btn-sm btn-danger" onclick="deleteNewsletter(${n.id})"><i class="fas fa-trash"></i></button></td>
+          </tr>`).join('')}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+async function deleteNewsletter(id) {
+  if (!confirm('حذف؟')) return;
+  await api('DELETE', `/admin/newsletter/${id}`);
+  toast('تم'); loadNewsletter();
+}
+
+// ====== الرسائل ======
+async function loadContacts() {
+  const res = await api('GET', '/admin/contacts');
+  $('contacts').innerHTML = `
+    <div class="table-card">
+      <h3><span><i class="fas fa-message" style="color:var(--gold)"></i> الرسائل (${res.data.length})</span></h3>
+      <table>
+        <thead><tr><th>#</th><th>الاسم</th><th>البريد</th><th>الموضوع</th><th>الرسالة</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+        <tbody>${res.data.map(c => `
+          <tr>
+            <td>${c.id}</td>
+            <td>${escape(c.name)}</td>
+            <td>${escape(c.email)}</td>
+            <td>${escape(c.subject||'-')}</td>
+            <td>${escape((c.message||'').substring(0,80))}</td>
+            <td><span class="badge ${c.status==='new'?'warning':'success'}">${escape(c.status)}</span></td>
+            <td>
+              <button class="btn btn-sm btn-success" onclick="markRead(${c.id})"><i class="fas fa-check"></i></button>
+              <button class="btn btn-sm btn-danger" onclick="deleteContact(${c.id})"><i class="fas fa-trash"></i></button>
+            </td>
+          </tr>`).join('')}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+async function markRead(id) {
+  await api('PUT', `/admin/contacts/${id}`, { status: 'read' });
+  toast('تم'); loadContacts();
+}
+
+async function deleteContact(id) {
+  if (!confirm('حذف؟')) return;
+  await api('DELETE', `/admin/contacts/${id}`);
+  toast('تم'); loadContacts();
+}
+
+// ====== الإعدادات ======
+async function loadSettings() {
+  const res = await api('GET', '/admin/settings');
+  const s = res.data;
+  $('settings').innerHTML = `
+    <div class="table-card">
+      <h3><span><i class="fas fa-cog" style="color:var(--gold)"></i> إعدادات الموقع</span></h3>
+      <div class="form-group"><label>اسم الموقع</label><input id="s_site_name" value="${escape(s.site_name||'Ainmisr')}"></div>
+      <div class="form-group"><label>الوصف</label><textarea id="s_site_description">${escape(s.site_description||'')}</textarea></div>
+      <div class="form-group"><label>بريد الأدمن</label><input id="s_admin_email" value="${escape(s.admin_email||'')}"></div>
+      <div class="form-group"><label>وضع الصيانة</label>
+        <select id="s_maintenance_mode">
+          <option value="0" ${s.maintenance_mode!=='1'?'selected':''}>معطل</option>
+          <option value="1" ${s.maintenance_mode==='1'?'selected':''}>مفعّل</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" onclick="saveSettings()"><i class="fas fa-save"></i> حفظ الإعدادات</button>
+    </div>
+  `;
+}
+
+async function saveSettings() {
+  await api('PUT', '/admin/settings', {
+    site_name: $('s_site_name').value,
+    site_description: $('s_site_description').value,
+    admin_email: $('s_admin_email').value,
+    maintenance_mode: $('s_maintenance_mode').value
+  });
+  toast('تم الحفظ');
+}
+
+// ====== المودال ======
+function showModal(html) {
+  $('modalBox').innerHTML = html;
+  $('modalOverlay').classList.add('show');
+}
+function closeModal() { $('modalOverlay').classList.remove('show'); }
+
+function filterTable(input, tableId) {
+  const term = input.value.toLowerCase();
+  const tbl = document.getElementById(tableId);
+  if (!tbl) return;
+  tbl.querySelectorAll('tbody tr').forEach(tr => {
+    tr.style.display = tr.textContent.toLowerCase().includes(term) ? '' : 'none';
+  });
+}
+
+// ====== مُحمّلات الصفحات ======
+const loaders = {
+  dashboard: loadDashboard, articles: loadArticles, categories: loadCategories,
+  comments: loadComments, users: loadUsers, stocks: loadStocks,
+  newsletter: loadNewsletter, contacts: loadContacts, settings: loadSettings
+};
+
+// ====== تعريض الدوال للـ window للـ inline onclick ======
+window.doLogin = doLogin;
+window.doLogout = doLogout;
+window.navigateTo = navigateTo;
+window.showArticleForm = showArticleForm;
+window.saveArticle = saveArticle;
+window.editArticle = editArticle;
+window.deleteArticle = deleteArticle;
+window.showCategoryForm = showCategoryForm;
+window.saveCategory = saveCategory;
+window.deleteCategory = deleteCategory;
+window.verifyComment = verifyComment;
+window.deleteComment = deleteComment;
+window.toggleUserRole = toggleUserRole;
+window.deleteUser = deleteUser;
+window.showStockForm = showStockForm;
+window.saveStock = saveStock;
+window.deleteStock = deleteStock;
+window.deleteNewsletter = deleteNewsletter;
+window.markRead = markRead;
+window.deleteContact = deleteContact;
+window.saveSettings = saveSettings;
+window.closeModal = closeModal;
+window.filterTable = filterTable;
+
+// ====== التشغيل ======
+async function startApp() {
+  try {
+    if (await checkAuth()) {
+      showApp();
+    } else {
+      const el = document.getElementById('loginEmail');
+      if (el) el.focus();
+    }
+  } catch (e) {
+    console.error('startup error:', e);
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', startApp);
+} else {
+  startApp();
+}
+
+document.addEventListener('keydown', (e) => {
+  const loginScreen = document.getElementById('loginScreen');
+  if (e.key === 'Enter' && loginScreen && loginScreen.style.display !== 'none') doLogin();
+  if (e.key === 'Escape') closeModal();
+});

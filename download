@@ -1,0 +1,47 @@
+// ============================================
+// routes/newsletter.js
+// ============================================
+
+const db = require('../database');
+
+module.exports = async (ctx) => {
+  const { method, params, body, json } = ctx;
+  const [action] = params;
+
+  // POST /api/newsletter/subscribe
+  if (action === 'subscribe' && method === 'POST') {
+    const { email } = body;
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      json(400, { error: 'بريد إلكتروني غير صالح' }); return true;
+    }
+    const existing = db.newsletter.find(n => n.email === email);
+    if (existing) {
+      if (existing.active === 1) { json(409, { error: 'أنت مشترك بالفعل' }); return true; }
+      db.newsletter.update(existing.id, { active: 1 });
+      json(200, { message: 'تم تجديد اشتراكك' }); return true;
+    }
+    db.newsletter.insert({ email, active: 1, subscribed_at: new Date().toISOString() });
+    json(201, { message: 'تم الاشتراك بنجاح! ستصلك أهم الأخبار يومياً' });
+    return true;
+  }
+
+  // POST /api/newsletter/unsubscribe
+  if (action === 'unsubscribe' && method === 'POST') {
+    const { email } = body;
+    const sub = db.newsletter.find(n => n.email === email);
+    if (!sub) { json(404, { error: 'البريد غير مشترك' }); return true; }
+    db.newsletter.update(sub.id, { active: 0 });
+    json(200, { message: 'تم إلغاء الاشتراك' });
+    return true;
+  }
+
+  // GET /api/newsletter/stats
+  if (action === 'stats' && method === 'GET') {
+    const all = db.newsletter.all();
+    const active = all.filter(n => n.active === 1).length;
+    json(200, { total: all.length, active, inactive: all.length - active });
+    return true;
+  }
+
+  return false;
+};

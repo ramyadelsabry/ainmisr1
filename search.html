@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ainmisr | البحث الذكي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+
+<div id="header-placeholder"></div>
+
+<main class="search-page">
+  <section class="search-hero">
+    <div class="container">
+      <h1><i class="fas fa-search"></i> البحث الذكي بالـ AI</h1>
+      <p>ابحث في آلاف المقالات والتقارير باستخدام الذكاء الاصطناعي</p>
+      <div class="search-box-large">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchPageInput" placeholder="اكتب كلمة البحث أو اسأل سؤالاً..." autofocus>
+        <button onclick="performSearch()"><i class="fas fa-arrow-left"></i></button>
+      </div>
+      <div class="search-suggestions">
+        <span onclick="quickSearch(this)">البورصة المصرية</span>
+        <span onclick="quickSearch(this)">الذكاء الاصطناعي</span>
+        <span onclick="quickSearch(this)">المشروعات القومية</span>
+        <span onclick="quickSearch(this)">أسعار الذهب</span>
+        <span onclick="quickSearch(this)">كأس العالم 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="search-results">
+    <div class="container">
+      <div class="search-layout">
+        <aside class="search-filters">
+          <div class="filter-group">
+            <h4>القسم</h4>
+            <label><input type="checkbox" checked> الكل</label>
+            <label><input type="checkbox"> أخبار</label>
+            <label><input type="checkbox"> اقتصاد</label>
+            <label><input type="checkbox"> حوادث</label>
+            <label><input type="checkbox"> تحقيقات</label>
+            <label><input type="checkbox"> فن</label>
+            <label><input type="checkbox"> بودكاست</label>
+            <label><input type="checkbox"> فيديو</label>
+          </div>
+          <div class="filter-group">
+            <h4>الفترة الزمنية</h4>
+            <label><input type="radio" name="date" checked> أي وقت</label>
+            <label><input type="radio" name="date"> اليوم</label>
+            <label><input type="radio" name="date"> هذا الأسبوع</label>
+            <label><input type="radio" name="date"> هذا الشهر</label>
+            <label><input type="radio" name="date"> هذا العام</label>
+          </div>
+          <div class="filter-group">
+            <h4>نوع المحتوى</h4>
+            <label><input type="checkbox" checked> مقالات</label>
+            <label><input type="checkbox" checked> فيديوهات</label>
+            <label><input type="checkbox" checked> بودكاست</label>
+            <label><input type="checkbox"> صور</label>
+          </div>
+        </aside>
+
+        <div class="search-results-content">
+          <div class="ai-answer-box">
+            <div class="ai-answer-header">
+              <div class="ai-icon-circle"><i class="fas fa-robot"></i></div>
+              <div>
+                <strong>إجابة ذكية من AI</strong>
+                <small>تم توليدها بناءً على تحليل 127 مصدراً</small>
+              </div>
+            </div>
+            <div class="ai-answer-content" id="aiAnswerContent">
+              بناءً على أحدث الأخبار، البورصة المصرية تشهد ارتفاعاً تاريخياً حيث تجاوز مؤشر EGX30 حاجز 32 ألف نقطة لأول مرة في تاريخه. هذا الارتفاع جاء مدعوماً بتدفقات استثمارية أجنبية قياسية، وأسهم قيادية مثل السويدي إليكتريك وهيرميس القابضة تتصدر قائمة الرابحين.
+            </div>
+            <div class="ai-answer-sources">
+              <span><i class="fas fa-link"></i> المصادر: 12 مقالاً من Ainmisr</span>
+              <button><i class="fas fa-volume-high"></i> استمع</button>
+              <button><i class="fas fa-copy"></i> نسخ</button>
+            </div>
+          </div>
+
+          <div class="results-header">
+            <div>
+              <strong id="resultsCount">47 نتيجة</strong>
+              <small>في 0.23 ثانية</small>
+            </div>
+            <select>
+              <option>الأكثر صلة</option>
+              <option>الأحدث</option>
+              <option>الأكثر قراءة</option>
+            </select>
+          </div>
+
+          <div class="results-list" id="resultsList"></div>
+
+          <div class="pagination">
+            <button class="page-btn" disabled><i class="fas fa-chevron-right"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ainmisr | تواصل معنا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<div id="header-placeholder"></div>
+
+<main class="contact-page">
+  <section class="contact-hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="container">
+      <span class="mini-badge">تواصل معنا</span>
+      <h1>نحن <span class="gold-text">هنا</span> لخدمتك</h1>
+      <p>سواء كان لديك خبر، اقتراح، شكوى، أو استفسار، فريقنا يعمل 24/7 للرد عليك</p>
+    </div>
+  </section>
+
+  <section class="contact-content">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-form-wrap">
+          <h2>أرسل لنا رسالة</h2>
+          <form class="contact-form" onsubmit="handleContact(event)">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label><i class="far fa-user"></i> الاسم</label>
+                <input type="text" placeholder="اسمك الكريم" required>
+              </div>
+              <div class="form-group">
+                <label><i class="far fa-envelope"></i> البريد الإلكتروني</label>
+                <input type="email" placeholder="example@email.com" required>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label><i class="fas fa-phone"></i> رقم الهاتف</label>
+                <input type="tel" placeholder="+20 1X XXXX XXXX">
+              </div>
+              <div class="form-group">
+                <label><i class="fas fa-list"></i> الموضوع</label>
+                <select required>
+                  <option value="">اختر الموضوع</option>
+                  <option>إرسال خبر</option>
+                  <option>استفسار عام</option>
+                  <option>شكوى</option>
+                  <option>الإعلان معنا</option>
+                  <option>الشراكات والتعاون</option>
+                  <option>أخرى</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-comment-alt"></i> رسالتك</label>
+              <textarea rows="6" placeholder="اكتب رسالتك هنا..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="checkbox-wrap">
+                <input type="checkbox" required> أوافق على سياسة الخصوصية ومعالجة بياناتي
+              </label>
+            </div>
+            <button type="submit" class="auth-submit">إرسال الرسالة <i class="fas fa-paper-plane"></i></button>
+          </form>
+        </div>
+
+        <div class="contact-info">
+          <h2>معلومات التواصل</h2>
+          <div class="info-cards">
+            <div class="info-card">
+              <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <h4>المقر الرئيسي</h4>
+                <p>العاصمة الإدارية الجديدة<br>منطقة الأعمال - المربع الذهبي<br>القاهرة، مصر</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon"><i class="fas fa-phone"></i></div>
+              <div>
+                <h4>اتصل بنا</h4>
+                <p>الإدارة: <a href="tel:+20225000000">+20 2 2500 0000</a></p>
+                <p>التحرير: <a href="tel:+20225000001">+20 2 2500 0001</a></p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon"><i class="far fa-envelope"></i></div>
+              <div>
+                <h4>البريد الإلكتروني</h4>
+                <p>للأخبار: <a href="mailto:news@ainmisr.com">news@ainmisr.com</a></p>
+                <p>للشراكات: <a href="mailto:partners@ainmisr.com">partners@ainmisr.com</a></p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon"><i class="far fa-clock"></i></div>
+              <div>
+                <h4>ساعات العمل</h4>
+                <p>نعمل 24/7 لخدمتكم<br>غرفة الأخبار تستقبل البلاغات على مدار الساعة</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-follow">
+            <h4>تابعنا على</h4>
+            <div class="social-icons-big">
+              <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="social-icon tiktok"><i class="fab fa-tiktok"></i></a>
+              <a href="#" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <section class="faq-section">
+        <h2 class="section-title-center"><i class="fas fa-question-circle"></i> أسئلة متكررة</h2>
+        <div class="faq-list">
+          <div class="faq-item" onclick="this.classList.toggle('open')">
+            <div class="faq-q">
+              <span>كيف يمكنني إرسال خبر أو معلومة؟</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-a">
+              يمكنك استخدام النموذج أعلاه، أو إرسال الخبر إلى بريد التحرير مباشرة على news@ainmisr.com، أو الاتصال بالخط الساخن. نضمن لك السرية التامة لمصادر الأخبار.
+            </div>
+          </div>
+          <div class="faq-item" onclick="this.classList.toggle('open')">
+            <div class="faq-q">
+              <span>هل الاشتراك في الموقع مجاني؟</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-a">
+              نعم، الاشتراك مجاني 100%. نقدم أيضاً اشتراكاً مميزاً Pro بمميزات إضافية مثل المقالات المميزة، الأرشيف الكامل، والتحليلات المتقدمة للبورصة.
+            </div>
+          </div>
+          <div class="faq-item" onclick="this.classList.toggle('open')">
+            <div class="faq-q">
+              <span>كيف يعمل الملخص الذكي بالذكاء الاصطناعي؟</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-a">
+              نستخدم أحدث نماذج الذكاء الاصطناعي لتحليل المقالات وتلخيصها بدقة عالية. النظام يستخرج النقاط الأساسية والأرقام المهمة ويقدمها في ثوانٍ.
+            </div>
+          </div>
+          <div class="faq-item" onclick="this.classList.toggle('open')">
+            <div class="faq-q">
+              <span>كيف يمكنني الإعلان على الموقع؟</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-a">
+              تواصل مع قسم الإعلانات على ads@ainmisr.com وسيتم الرد عليك بباقات الإعلانات المختلفة وأسعارها خلال 24 ساعة.
+            </div>
+          </div>
+          <div class="faq-item" onclick="this.classList.toggle('open')">
+            <div class="faq-q">
+              <span>هل تعتمدون على الذكاء الاصطناعي فقط في الأخبار؟</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-a">
+              لا، الذكاء الاصطناعي أداة مساعدة. كل الأخبار يكتبها ويراجعها صحفيون محترفون، والذكاء الاصطناعي يساعد في التلخيص والترجمة والتحليل وتحسين تجربة القارئ.
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+function handleContact(e) {
+  e.preventDefault();
+  alert('✔ شكراً لتواصلك معنا! سنرد عليك خلال 24 ساعة');
+  e.target.reset();
+}
+</script>
+</body>
+</html>

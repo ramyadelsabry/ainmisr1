@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ainmisr | أول موقع إخباري ذكي في الشرق الأوسط</title>
+<meta name="description" content="Ainmisr - موقع إخباري شامل يعتمد على الذكاء الاصطناعي لتقديم الأخبار والتحقيقات والاقتصاد والبورصة المصرية والفن والبودكاست والفيديو">
+<meta name="keywords" content="أخبار مصر, البورصة المصرية, أخبار عاجلة, ذكاء اصطناعي, اقتصاد">
+<meta name="theme-color" content="#d4af37">
+<meta property="og:title" content="Ainmisr - أول موقع إخباري ذكي">
+<meta property="og:description" content="أخبار ملخصة بالذكاء الاصطناعي على مدار الساعة">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="header-placeholder"></div>
+
+<main>
+<!-- ===== القسم البطل - الخبر الرئيسي ===== -->
+<section class="hero-section" id="home">
+  <div class="hero-grid">
+    <article class="hero-main" onclick="window.location.href='article.html?cat=investigations&id=0'">
+      <div class="hero-image">
+        <div class="image-placeholder" style="background: linear-gradient(135deg, #1a1a1a 0%, #3d2f00 50%, #d4af37 100%);">
+          <i class="fas fa-landmark hero-icon"></i>
+        </div>
+        <span class="category-tag gold">تحقيق حصري</span>
+        <span class="ai-generated-tag"><i class="fas fa-robot"></i> ملخص AI متاح</span>
+      </div>
+      <div class="hero-content">
+        <h2>كواليس صفقة القرن: كيف أصبحت مصر مركزاً عالمياً للذكاء الاصطناعي في الشرق الأوسط</h2>
+        <p>تحقيق مطوّل يكشف تفاصيل استثمارات قياسية بمليارات الدولارات، ومشروعات تقنية ستغيّر وجه المنطقة خلال السنوات الخمس القادمة، مع شهادات حصرية من كبار المسؤولين.</p>
+        <div class="hero-meta">
+          <span><i class="far fa-user"></i> أحمد السيد</span>
+          <span><i class="far fa-clock"></i> منذ 12 دقيقة</span>
+          <span><i class="far fa-eye"></i> 45,892 قارئ</span>
+          <span><i class="fas fa-volume-up read-aloud" onclick="event.stopPropagation();readAloud(this)" title="استمع للمقال"></i></span>
+        </div>
+      </div>
+    </article>
+
+    <aside class="hero-side">
+      <h3 class="side-title"><span class="gold-line"></span> أبرز الأخبار</h3>
+      <ul class="side-news">
+        <li onclick="window.location.href='article.html?cat=economy&id=0'">
+          <span class="num">01</span>
+          <div>
+            <h4>البورصة تغلق على ارتفاع تاريخي ومؤشر EGX30 يحقق قمة جديدة</h4>
+            <span class="time"><i class="far fa-clock"></i> منذ 25 دقيقة</span>
+          </div>
+        </li>
+        <li onclick="window.location.href='article.html?cat=economy&id=1'">
+          <span class="num">02</span>
+          <div>
+            <h4>توقيع 12 اتفاقية استثمارية جديدة بقيمة 8.5 مليار دولار</h4>
+            <span class="time"><i class="far fa-clock"></i> منذ ساعة</span>
+          </div>
+        </li>
+        <li onclick="window.location.href='article.html?cat=news&id=0'">
+          <span class="num">03</span>
+          <div>
+            <h4>تقنية جديدة من ناسا بالتعاون مع مصر لرصد الزلازل</h4>
+            <span class="time"><i class="far fa-clock"></i> منذ ساعتين</span>
+          </div>
+        </li>
+        <li onclick="window.location.href='article.html?cat=art&id=0'">
+          <span class="num">04</span>
+          <div>
+            <h4>افتتاح أكبر متحف رقمي تفاعلي في العالم العربي بالعاصمة الإدارية</h4>
+            <span class="time"><i class="far fa-clock"></i> منذ 3 ساعات</span>
+          </div>
+        </li>
+        <li onclick="window.location.href='article.html?cat=news&id=1'">
+          <span class="num">05</span>
+          <div>
+            <h4>الأهلي يتوج ببطولة أفريقيا للمرة الـ12 في تاريخه</h4>
+            <span class="time"><i class="far fa-clock"></i> منذ 4 ساعات</span>
+          </div>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- مكان إدراج باقي الأقسام -->
+<div id="dynamic-sections"></div>
+
+</main>
+
+<div id="footer-placeholder"></div>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="home.js"></script>
+</body>
+</html>

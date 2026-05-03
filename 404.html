@@ -1,0 +1,53 @@
+// ============================================
+// routes/trending.js
+// ============================================
+
+const db = require('../database');
+
+module.exports = async (ctx) => {
+  const { method, params, json } = ctx;
+  const [action] = params;
+
+  // GET /api/trending/breaking
+  if (method === 'GET' && action === 'breaking') {
+    json(200, {
+      data: [
+        'البورصة المصرية تغلق على ارتفاع قياسي بنسبة 2.8%',
+        'وزير الخارجية: مصر تقود جهود وقف إطلاق النار في المنطقة',
+        'الذكاء الاصطناعي يكشف عن اكتشاف أثري جديد في الأقصر',
+        'إطلاق أول قمر صناعي مصري بتقنية الذكاء الاصطناعي',
+        'اتفاقية استثمارية بقيمة 35 مليار دولار بين مصر والإمارات'
+      ],
+      updated_at: new Date().toISOString()
+    });
+    return true;
+  }
+
+  // GET /api/trending
+  if (method === 'GET' && !action) {
+    const articles = db.articles.all();
+    const top_articles = [...articles].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 10)
+      .map(a => ({ id: a.id, category: a.category, title: a.title, views: a.views, likes: a.likes }));
+
+    const byCategory = {};
+    articles.forEach(a => {
+      if (!byCategory[a.category]) byCategory[a.category] = { category: a.category, total_views: 0, articles_count: 0 };
+      byCategory[a.category].total_views += (a.views || 0);
+      byCategory[a.category].articles_count++;
+    });
+    const top_categories = Object.values(byCategory).sort((a, b) => b.total_views - a.total_views);
+
+    const recent_activity = [...articles].sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || '')))
+      .slice(0, 10).map(a => ({ id: a.id, title: a.title, category: a.category, published_at: a.published_at }));
+
+    const tagCounts = {};
+    articles.forEach(a => { if (a.tag) tagCounts[a.tag] = (tagCounts[a.tag] || 0) + 1; });
+    const hottest_tags = Object.entries(tagCounts).map(([tag, count]) => ({ tag, count }))
+      .sort((a, b) => b.count - a.count).slice(0, 10);
+
+    json(200, { top_articles, top_categories, recent_activity, hottest_tags, generated_at: new Date().toISOString() });
+    return true;
+  }
+
+  return false;
+};

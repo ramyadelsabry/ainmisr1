@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ainmisr | القسم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<div id="header-placeholder"></div>
+
+<main class="category-page">
+  <!-- Category Hero -->
+  <section class="category-hero" id="categoryHero">
+    <div class="hero-bg-pattern"></div>
+    <div class="container">
+      <nav class="breadcrumb-light">
+        <a href="index.html">الرئيسية</a>
+        <i class="fas fa-chevron-left"></i>
+        <span id="categoryBreadcrumb">القسم</span>
+      </nav>
+      <div class="category-header-content">
+        <div class="category-icon-big" id="catIconBig">
+          <i class="fas fa-newspaper"></i>
+        </div>
+        <h1 id="categoryTitle">القسم</h1>
+        <p id="categoryDesc">أحدث الأخبار والتقارير في هذا القسم</p>
+        <div class="category-stats">
+          <span><i class="fas fa-newspaper"></i> <strong id="totalArticles">247</strong> مقال</span>
+          <span><i class="fas fa-users"></i> <strong>15K</strong> متابع</span>
+          <span><i class="fas fa-clock"></i> تحديث آخر: الآن</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="filters-bar">
+    <div class="container">
+      <div class="filters-left">
+        <button class="filter-btn active" data-filter="all">الكل</button>
+        <button class="filter-btn" data-filter="today">اليوم</button>
+        <button class="filter-btn" data-filter="week">هذا الأسبوع</button>
+        <button class="filter-btn" data-filter="month">هذا الشهر</button>
+        <button class="filter-btn" data-filter="trending"><i class="fas fa-fire"></i> الأكثر قراءة</button>
+      </div>
+      <div class="filters-right">
+        <select id="sortBy">
+          <option>ترتيب حسب: الأحدث</option>
+          <option>الأكثر قراءة</option>
+          <option>الأكثر تعليقاً</option>
+          <option>الأعلى تقييماً</option>
+        </select>
+        <button class="view-toggle active" data-view="grid" title="عرض شبكي"><i class="fas fa-th"></i></button>
+        <button class="view-toggle" data-view="list" title="عرض قائمة"><i class="fas fa-list"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Articles Grid -->
+  <section class="category-content">
+    <div class="container">
+      <div class="category-layout">
+        <div class="main-articles">
+          <!-- Featured article -->
+          <article class="article-featured-large" id="featuredArticle">
+            <div class="featured-img" style="background: linear-gradient(135deg, #d4af37 0%, #1a1a1a 100%);">
+              <i class="fas fa-star-of-life"></i>
+            </div>
+            <div class="featured-content">
+              <span class="mini-tag">خبر عاجل</span>
+              <h2 id="featuredTitle">الخبر الرئيسي في القسم</h2>
+              <p id="featuredExcerpt">وصف الخبر الرئيسي الذي يعرض أهم المستجدات في هذا القسم اليوم</p>
+              <div class="article-meta">
+                <span><i class="far fa-user"></i> فريق التحرير</span>
+                <span><i class="far fa-clock"></i> منذ ساعة</span>
+                <span><i class="far fa-eye"></i> 45K</span>
+              </div>
+              <a href="article.html" class="read-more-btn">اقرأ المقال كاملاً <i class="fas fa-arrow-left"></i></a>
+            </div>
+          </article>
+
+          <div class="articles-grid" id="categoryArticlesGrid"></div>
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <button class="page-btn" disabled><i class="fas fa-chevron-right"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">4</button>
+            <span>...</span>
+            <button class="page-btn">12</button>
+            <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+          </div>
+        </div>
+
+        <aside class="category-sidebar">
+          <div class="sidebar-widget trending-widget">
+            <h3><i class="fas fa-fire"></i> الأكثر قراءة في القسم</h3>
+            <ol class="trending-list" id="categoryTrending"></ol>
+          </div>
+
+          <div class="sidebar-widget tags-widget">
+            <h3><i class="fas fa-tags"></i> الكلمات الدلالية</h3>
+            <div class="tags-cloud">
+              <a href="#">#البورصة</a>
+              <a href="#">#الاقتصاد</a>
+              <a href="#">#استثمار</a>
+              <a href="#">#EGX30</a>
+              <a href="#">#ذهب</a>
+              <a href="#">#دولار</a>
+              <a href="#">#عقارات</a>
+              <a href="#">#بنوك</a>
+              <a href="#">#طاقة</a>
+              <a href="#">#صناعة</a>
+            </div>
+          </div>
+
+          <div class="sidebar-widget newsletter-widget">
+            <h3><i class="far fa-envelope"></i> نشرة القسم</h3>
+            <p>استلم أهم أخبار هذا القسم مباشرة في بريدك</p>
+            <input type="email" placeholder="البريد الإلكتروني">
+            <button>اشترك</button>
+          </div>
+
+          <div class="sidebar-widget ad-widget">
+            <div class="ad-label">إعلان</div>
+            <div class="ad-placeholder">
+              <i class="fas fa-ad"></i>
+              <span>مساحة إعلانية</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="category.js"></script>
+</body>
+</html>
